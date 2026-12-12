@@ -20,6 +20,7 @@
   function pieceSVG(type) {
     return '<svg aria-hidden="true" focusable="false" viewBox="0 0 64 64" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' + art[type] + '</svg>';
   }
+  // 1R6/K5k1/P7/8/8/8/1r6/8 b - - 0 1
   const glyphs = {
     wk: ['king','a7'], wr: ['tower','b8'], wp: ['pawn','a6'],
     bk: ['king','g7'], br: ['tower','b2']
@@ -58,7 +59,8 @@
   const primary = $('.mz-main'), other = $('.mz-other'), origin = $('[data-hit="b2"]'), target = $('[data-hit="b8"]');
   const chessman = id => $('[data-id="'+id+'"]');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const initialPosition = 'Белые играют королём на a7, ладьёй на b8 и пешкой на a6. У чёрных король на g7 и ладья на b2. Ход чёрных.';
+  const initialPosition = 'У белых король на a7, ладья на b8 и пешка на a6. У чёрных король на g7 и ладья на b2. Ход чёрных.';
+  const question = 'Чёрная ладья под ударом. Если взять белую, король заберёт вашу. Кому выгоден размен?';
   const occupancy = text => $('#mz-position').textContent = text;
   let state = 'start', busy = false, token = 0;
   const wait = ms => new Promise(resolve => setTimeout(resolve, reduced.matches ? 0 : ms));
@@ -96,19 +98,21 @@
     origin.hidden = target.hidden = false;
     origin.setAttribute('aria-pressed','false');
     occupancy(initialPosition);
-    display('Ход чёрных','Взять ладью на b8?', 'Сыграйте за чёрных. Вашу ладью атакуют. Прежде чем разменяться, представьте доску без обеих ладей.', 'Взять ладью','Сохранить ладью');
+    display('Ход чёрных','А если взять ладью?', question, 'Взять ладью','Сохранить ладью');
   }
   function select() {
     const selected = root.classList.toggle('mz-picked');
     origin.setAttribute('aria-pressed',String(selected));
-    $('.mz-body').textContent = selected ? 'Ладья на b2 выбрана. Нажмите на белую ладью на b8 или решите сохранить свою.' :
-      'Сыграйте за чёрных. Вашу ладью атакуют. Прежде чем разменяться, представьте доску без обеих ладей.';
+    $('.mz-body').textContent = selected
+      ? 'Ладья на b2 выбрана. Нажмите на b8, чтобы разменяться, или на a2, чтобы сохранить ладью.'
+      : question;
   }
   function begin() {
     if (busy) return;
     busy = true;
     requestFocus();
     root.classList.remove('mz-picked');
+    origin.setAttribute('aria-pressed','false');
     origin.hidden = target.hidden = true;
     primary.setAttribute('aria-disabled','true');
     other.hidden = false;
@@ -134,21 +138,21 @@
   }
   async function take() {
     if (busy) return;
+    // Rewind without animating a second move by Black.
+    if (state==='keep') start();
     const version = ++token;
     begin();
-    const from = state==='keep' ? 'a2' : 'b2';
-    if (from === 'a2') {
-      chessman('br').style.transform = moveTo('b2');
-      await wait(510);
-      if (version !== token) return;
-    }
-    primary.textContent = 'Ответ белых…';
+    primary.textContent = 'Размен…';
+    await wait(140);
+    if (version !== token) return;
     await move('br','b2','b8','wr',version);
+    if (version !== token) return;
+    primary.textContent = 'Ответ белых…';
     await wait(350);
     await move('wk','a7','b8','br',version);
     if (version !== token) return;
     occupancy('После размена у белых король на b8 и пешка на a6. Чёрный король на g7. Ход чёрных.');
-    display('1… Лxb8   2. Крxb8','Пешку уже не догнать', 'Белый король забрал ладью. У пешки осталось два хода до превращения, а чёрный король слишком далеко.', 'Показать продолжение','Сначала');
+    display('1… Лxb8   2. Крxb8','Что теперь с пешкой?', 'До превращения пешки в ферзя два хода. Посмотрите, успеет ли чёрный король добраться до поля a8.', 'Показать продолжение','Сначала');
     finish('taken');
   }
   async function keep() {
@@ -158,7 +162,7 @@
     await move('br','b2','a2',null,version);
     if (version !== token) return;
     occupancy('Чёрные сыграли ладьёй на a2. Король на g7. У белых король на a7, пешка на a6 и ладья на b8.');
-    display('Возможный ход  1… Лa2','Сохраняем ладью', 'С поля a2 ладья атакует пешку с тыла. Белым придётся думать о её защите. А что случится, если разменяться?', 'Проверить размен','Сначала');
+    display('1… Лa2','Сохраняем ладью', 'С a2 ладья нападает на пешку сзади. Пока её защищает король на a7. Что изменится, если вместо этого разменять ладьи?', 'Проверить размен','Сначала');
     finish('keep');
   }
   async function promote() {
@@ -167,7 +171,7 @@
     begin();
     const line = [
       ['bk','g7','f6','2… Крf6'],['wp','a6','a7','3. a7'],
-      ['bk','f6','e6','3… Кре6'],['wp','a7','a8','4. a8=Ф']
+      ['bk','f6','e6','3… Крe6'],['wp','a7','a8','4. a8=Ф']
     ];
     for (const [id,from,to,label] of line) {
       if (version !== token) return;
@@ -177,13 +181,24 @@
     }
     if(version !== token) return;
     chessman('wp').innerHTML = pieceSVG('queen');
-    requestFocus();
+    if (document.activeElement===other) requestFocus();
     occupancy('Белый ферзь на a8, белый король на b8, чёрный король на e6.');
-    display('2… Крf6   3. a7 Кре6   4. a8=Ф','На доске ферзь', 'Вот почему размен невыгоден чёрным. Перед разменом полезно мысленно убрать обе фигуры и оценить, что останется.', 'Попробовать ещё раз', '');
+    display('2… Крf6   3. a7 Крe6   4. a8=Ф','На доске ферзь', 'Чёрный король не успел. Перед разменом мысленно уберите обе ладьи. Какая из оставшихся фигур решит партию?', 'Попробовать ещё раз', '');
     finish('complete');
   }
   origin.addEventListener('click',select);
   target.addEventListener('click',take);
+  $('.mz-stage').addEventListener('click',event=>{
+    if (busy || state!=='start') return;
+    const tile = event.target.closest('[data-square]');
+    if (!tile) return;
+    const square = tile.dataset.square;
+    if (square==='a2') return keep();
+    const side = square==='g7' ? 'Здесь сравним два хода ладьёй.' :
+      (square==='a6' || square==='a7') ? 'Вы играете за чёрных.' :
+      'В этом примере разберём два варианта.';
+    $('.mz-body').textContent = side + ' На b8 ладьи разменяются, на a2 ваша ладья останется в игре.';
+  });
   primary.addEventListener('click',()=>{
     if (busy) return;
     if (state==='complete') start();
@@ -195,7 +210,10 @@
     else start();
   });
   root.addEventListener('keydown',e=>{
-    if (e.key==='Escape' && root.classList.contains('mz-picked')) select();
+    if (e.key==='Escape') {
+      if (root.classList.contains('mz-picked')) select();
+      else start();
+    }
   });
   start();
 })();

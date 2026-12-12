@@ -20,7 +20,7 @@
   }).join('');
   // 6k1/8/1p6/5r2/3N4/8/1K6/8 w - - 0 1
   const pieces = [['wk','king','b2'],['bk','king','g8'],['bp','pawn','b6'],['br','tower','f5'],['wn','knight','d4']];
-  const hits = [['d4','Подсказка для белого коня на d4'],['b6','Взять пешку на b6'],['f5','Взять ладью на f5']];
+  const hits = [['d4','Подсказка для белого коня на d4'],['b6','Выбрать пешку на b6'],['f5','Взять ладью на f5']];
   root.innerHTML = `
     <div class="mz-stage" role="group" aria-label="Шахматная доска" aria-describedby="kid-position">
       <div class="mz-grid" aria-hidden="true">${tiles}</div>
@@ -59,7 +59,7 @@
     $('.mz-title').textContent = title;
     $('.mz-body').textContent = body;
   };
-  function show(state) {
+  function show(state, square) {
     const won = state==='won', help = state==='hint';
     root.classList.toggle('kid-won',won);
     root.classList.toggle('kid-hint',help);
@@ -72,20 +72,34 @@
       button.hidden = button===again ? !won : won;
     });
     hint.setAttribute('aria-pressed',String(help));
+    $('[data-choice="d4"]').setAttribute('aria-pressed',String(help));
     hint.querySelector('span').textContent = help?'Скрыть подсказку':'Подсказка';
     if(won) {
-      display('Конь с d4 на f5','Верно! Ладья твоя','Две клетки вправо и одна вверх. Получилась буква «Г». Теперь попробуй представить такой же прыжок в другую сторону.');
+      display('Конь с d4 на f5','Верно! Ладья твоя','Две клетки вправо и одна вверх. Получилась буква «Г». А можешь показать этот путь пальцем?');
     } else if(help) {
-      display('Ход белых','Найди букву «Г»','От коня отсчитай две клетки вправо и одну вверх. На какую фигуру ты попадаешь? Нажми на неё.');
+      display('Ход белых','Найди букву «Г»','От коня отсчитай две клетки вправо, потом одну вверх. Нажми на фигуру в конце пути.');
     } else if(state==='miss') {
-      display('Попробуй ещё раз','До пешки не допрыгнуть','До пешки две клетки влево и две вверх. А конь ходит на две клетки прямо и на одну вбок. Кого он может взять?');
+      display('Попробуй ещё раз','До пешки не допрыгнуть','До неё две клетки влево и две вверх. А конь прыгает на две клетки прямо и одну вбок. Попробуй ещё раз.');
+    } else if (state==='square') {
+      const dx = Math.abs(files.indexOf(square[0])-3);
+      const dy = Math.abs(Number(square[1])-4);
+      const note = square==='b2' ? 'Это твой король. Найди белого коня в центре доски.' :
+        square==='g8' ? 'Это чёрный король. Попробуй выбрать пешку или ладью.' :
+        dx*dy===2 ? 'Сюда конь может прыгнуть, но клетка пустая. Найди чёрную фигуру, которую он может взять.' :
+        'Сюда конь не допрыгнет за один ход. Попробуй сделать букву «Г» или открой подсказку.';
+      display('Ход белых','Кого возьмёт конь?',note);
     } else {
-      display('Ход белых','Кого возьмёт конь?','Найди белого коня. Какую чёрную фигуру он может взять за один ход? Нажми на неё или выбери ответ под задачей.');
+      display('Ход белых','Кого возьмёт конь?','Найди белого коня. Нажми на чёрную фигуру, которую он может взять за один ход.');
     }
   }
   root.addEventListener('click',event=>{
     const button = event.target.closest('button[data-choice]');
-    if (!button || button.hidden) return;
+    if (!button) {
+      const tile = event.target.closest('[data-square]');
+      if (tile && !root.classList.contains('kid-won')) show('square', tile.dataset.square);
+      return;
+    }
+    if (button.hidden) return;
     const choice = button.dataset.choice;
     if(choice==='again') {
       show('start');
@@ -95,6 +109,12 @@
       again.focus({preventScroll:true});
     } else if(choice==='b6') show('miss');
     else show(root.classList.contains('kid-hint')?'start':'hint');
+  });
+  root.addEventListener('keydown',event=>{
+    if (event.key!=='Escape') return;
+    const resetFocused = document.activeElement===again;
+    show('start');
+    if (resetFocused) $('.kid-choice').focus({preventScroll:true});
   });
   show('start');
 })();

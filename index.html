@@ -3,161 +3,183 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a120e">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Шахматы для детей и взрослых | Майя Кузнецова</title>
-  <meta name="description" content="Индивидуальные занятия по шахматам онлайн с Майей Кузнецовой. Выберите урок для ребёнка или для себя. Попробуйте решить задачу на доске и познакомьтесь с тренером.">
-  <meta property="og:title" content="Шахматы для детей и взрослых с Майей Кузнецовой">
-  <meta property="og:description" content="Индивидуальные занятия онлайн. Видео Майи, две задачи за доской и запись на урок.">
+  <meta name="theme-color" content="#faf9f2">
+  <meta name="robots" content="noindex,follow">
+  <title>Шахматная школа Майи Кузнецовой | Уроки онлайн для детей и взрослых</title>
+  <meta name="description" content="Индивидуальные занятия шахматами онлайн. Познакомьтесь с Майей Кузнецовой, кандидатом в мастера спорта, и попробуйте мини-урок для ребёнка или для себя.">
+  <link rel="canonical" href="https://stepanmiller.github.io/maya-chess/">
+  <meta property="og:url" content="https://stepanmiller.github.io/maya-chess/">
+  <meta property="og:title" content="Шахматная школа Майи Кузнецовой">
+  <meta property="og:description" content="Выберите задачу для ребёнка или для себя и сделайте первый ход. Индивидуальные занятия онлайн с Майей.">
+  <meta property="og:image" content="https://stepanmiller.github.io/maya-chess/assets/introduction.jpg">
+  <meta property="og:image:alt" content="Майя Кузнецова у демонстрационной шахматной доски">
   <meta property="og:type" content="website">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/knight.webp" fetchpriority="high">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope-cyrillic.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/playfair-display-italic-cyrillic.woff2">
-  <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="main.css">
-  <link rel="stylesheet" href="puzzle.css">
-  <link rel="stylesheet" href="kids.css">
-  <link rel="stylesheet" href="family.css">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="preload" href="assets/golostext-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/maya.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="assets/golostext.css">
+  <link rel="stylesheet" href="school.css">
+  <link rel="stylesheet" href="board.css">
+  <noscript><style>.chooser,.after,.try,.burger{display:none}.schedule{margin-top:0}</style></noscript>
   <script defer src="kids.js"></script>
-  <script defer src="main.js"></script>
   <script defer src="puzzle.js"></script>
+  <script defer src="school.js"></script>
 </head>
-<body>
-<svg class="defs" aria-hidden="true" width="0" height="0"><defs><symbol id="horse" viewBox="0 0 42 45"><g stroke="currentColor" fill="none" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
- <path d="M7.5 38c1.2-5.8 4.7-8.3 10.1-11.2C23 23.9 25 21 24.7 16.9M5 42h32M8 37.5h25.8C37.8 24 31.7 8.3 17.4 6.4L13.5 2l-.2 7.3-9.8 13.5 3.3 4.3 11-6.3 3.6.1M22.8 4.3c11.5 4.1 17.4 15 15.6 27.1"/><path d="m14.1 15.3 1.6-.6" stroke-width="2.4"/></g></symbol></defs></svg>
-<a class="skip" href="#example">Перейти к задаче</a>
-<header>
-  <div class="wrap mast">
-    <a href="#top" class="brand" aria-label="Maya Chess, в начало"><svg viewBox="0 0 42 45" aria-hidden="true"><use href="#horse"/></svg><span>MAYA<small>CHESS</small></span></a>
-    <nav id="menu" aria-label="Разделы сайта">
-      <a href="#coach">О тренере</a>
-      <a href="https://www.youtube.com/watch?v=olh1TNNK2Eg" data-film="olh1TNNK2Eg" target="_blank" rel="noopener noreferrer">Видео</a>
-      <a href="#example">Задачи</a>
-      <a href="#lesson">Как проходит урок</a>
-      <a href="#faq">Вопросы</a>
-    </nav>
-    <a class="pill top-cta" href="#booking">Записаться</a>
-    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-  </div>
+<body id="top">
+<svg class="defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6.6 3.6Q5 2.7 5 4.7v14.6q0 2 1.7 1L20 13.2q2-1.2 0-2.4Z" fill="currentColor"/></symbol>
+  <symbol id="brand" viewBox="0 0 50 53"><path fill="currentColor" d="M6 45h39v6H6zM9 42c1-13 15.5-15 15-24L11 30 3 24l2-6 11-11 1-7 9 6c15 2 20 18 18 36z"/><path d="M26 9q16 8 13 30" fill="none" stroke="var(--paper)" stroke-width="2.3"/><circle cx="17.5" cy="14" r="2" fill="var(--paper)"/></symbol>
+  <symbol id="checkers" viewBox="0 0 24 16"><path fill="currentColor" d="M0 0h8v8H0zM16 0h8v8h-8zM8 8h8v8H8z"/></symbol>
+  <clipPath id="maya-mask" clipPathUnits="objectBoundingBox"><path transform="scale(.00111111111)" d="M0 681Q62 593 128 556Q145 516 176 485Q195 463 246 456Q279 445 306 466Q316 323 369 196Q405 92 505 50Q581 9 624 20Q689 32 729 75Q757 86 777 155Q812 208 797 295Q783 354 735 434Q665 578 643 655Q657 661 679 681C730 708 788 754 820 848L833 900H0Z"/></clipPath>
+  <path id="round-text" d="M100 100m-73 0a73 73 0 1 1 146 0a73 73 0 1 1 -146 0"/>
+  <pattern id="grid" width="92" height="92" patternUnits="userSpaceOnUse"><path fill="var(--paper)" d="M0 0h92v92H0z"/><path d="M0 0h46v46H0zM46 46h46v46H46z" fill="#17181a"/></pattern>
+</defs></svg>
+<a class="skip" href="#lesson">К мини-уроку</a>
+<header class="mast">
+ <div class="wrap bar">
+  <a class="brand" href="#top" aria-label="Майя Chess, в начало"><svg aria-hidden="true"><use href="#brand"/></svg>Майя Chess</a>
+  <nav id="nav" aria-label="Основное меню">
+   <a href="#lesson">Мини-урок</a><a href="#school">О школе</a><a href="#plan">Занятия</a><a href="#videos">Видео</a><a href="#faq">Вопросы</a>
+  </nav>
+  <a href="#booking" class="btn top-cta">Записаться <svg aria-hidden="true" class="ne"><use href="#arrow"/></svg></a>
+  <button class="burger" aria-controls="nav" type="button" aria-expanded="false" aria-label="Открыть меню"><i></i><i></i></button>
+ </div>
 </header>
 <main>
-  <section class="hero" id="top" aria-label="Индивидуальные уроки шахмат">
-    <div class="scenes" aria-hidden="true">
-      <img class="shot knight current" src="assets/knight.webp" alt="" fetchpriority="high">
-      <img class="shot clock" src="assets/clock.webp" alt="" fetchpriority="low">
-      <img class="shot move" src="assets/move.webp" alt="" fetchpriority="low">
-    </div>
-    <div class="wrap cover">
-      <div class="intro">
-        <div class="titles">
-          <div class="title-set">
-            <h1>Шахматы<br><em>с Майей</em></h1>
-            <p>Индивидуальные онлайн-занятия<br>для детей и&nbsp;взрослых</p>
-          </div>
-        </div>
-        <div class="actions">
-          <a class="pill primary" href="#example" data-track="child">Для ребёнка</a>
-          <a class="pill secondary" href="#example" data-track="adult">Для себя</a>
-        </div>
-      </div>
-      <div class="rail">
-        <a class="profile" href="#coach" aria-label="О тренере Майе Кузнецовой">
-          <img src="https://yt3.googleusercontent.com/zekSLRf7kq7Yomb2zBJB0W05OUxMvPMlIWzjaTb00RhEQriX-7evKCLmyvsx7hVoPFpFfIWCbA=s900-c-k-c0x00ffffff-no-rj" width="64" height="64" alt="">
-          <span>Майя Кузнецова<small>КМС, более 30 лет тренерского опыта</small></span>
-        </a>
-        <div class="films" role="group" aria-label="Видео Майи">
-          <a href="https://www.youtube.com/watch?v=olh1TNNK2Eg" target="_blank" rel="noopener noreferrer" data-film="olh1TNNK2Eg" class="film" aria-label="Знакомство, 00:24, смотреть видео"><span class="poster"><img src="https://i.ytimg.com/vi/olh1TNNK2Eg/maxresdefault.jpg" alt=""><i aria-hidden="true"></i><time>00:24</time></span><span>О Майе</span></a>
-          <a href="https://www.youtube.com/watch?v=0m1oIsMp_yQ" target="_blank" rel="noopener noreferrer" data-film="0m1oIsMp_yQ" class="film" aria-label="План в партии, 09:15, смотреть видео"><span class="poster"><img src="assets/clock-mini.webp" alt=""><i aria-hidden="true"></i><time>09:15</time></span><span>План в партии</span></a>
-          <a href="https://www.youtube.com/watch?v=eW-OdAkJsK4" target="_blank" rel="noopener noreferrer" data-film="eW-OdAkJsK4" class="film" aria-label="Мат в 3 хода, 10:51, смотреть видео"><span class="poster"><img src="assets/move-mini.webp" alt=""><i aria-hidden="true"></i><time>10:51</time></span><span>Мат в 3 хода</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="coach" class="coach dark">
-    <div class="inner portrait">
-      <div class="bio">
-        <span class="kicker">О тренере</span>
-        <h2>Майя<br><em>Кузнецова</em></h2>
-        <p>Мне было пять, когда папа научил меня играть в&nbsp;шахматы. В&nbsp;школьном кружке нас было полсотни, и&nbsp;я была единственной девочкой.</p>
-        <p>Я кандидат в&nbsp;мастера спорта. Окончила кафедру шахмат ГЦОЛИФК в&nbsp;Москве. Уже больше 30&nbsp;лет учу детей и&nbsp;взрослых играть в&nbsp;шахматы.</p>
-        <a class="watch" data-film="olh1TNNK2Eg" href="https://www.youtube.com/watch?v=olh1TNNK2Eg" rel="noopener noreferrer" target="_blank" aria-label="Знакомство с Майей на YouTube, 24 секунды"><span class="disc" aria-hidden="true"><img src="https://i.ytimg.com/vi/olh1TNNK2Eg/maxresdefault.jpg" loading="lazy" alt=""><svg viewBox="0 0 20 20"><path d="M5 3.5Q5 1.9 6.6 2.8L17 9Q18.5 10 17 11L6.6 17.2Q5 18.1 5 16.5Z"/></svg></span><span>Знакомство с Майей</span><time datetime="PT24S">00:24</time></a>
-      </div>
-      <figure class="still"><img src="https://yt3.googleusercontent.com/zekSLRf7kq7Yomb2zBJB0W05OUxMvPMlIWzjaTb00RhEQriX-7evKCLmyvsx7hVoPFpFfIWCbA=s900-c-k-c0x00ffffff-no-rj" loading="lazy" width="900" height="900" alt="Майя Кузнецова, тренер по шахматам"></figure>
-    </div>
-  </section>
-  <section id="example" class="example light">
-    <div class="inner">
-      <div class="example-top">
-        <h2>Ваш <em>ход</em></h2>
-        <div class="switch" role="group" aria-label="Выбрать задачу"><button type="button" data-track="child" aria-pressed="true">Для ребёнка</button><button type="button" data-track="adult" aria-pressed="false">Для себя</button></div>
-      </div>
-      <div id="kids"></div>
-      <div id="puzzle" hidden></div>
-      <div>
-        <noscript>Для интерактивной доски нужен JavaScript. <a href="https://t.me/MayaChess/835">Посмотреть разбор Майи в Telegram</a></noscript>
-      </div>
-    </div>
-  </section>
-  <section id="lesson" class="lesson dark">
-    <div class="inner">
-      <div class="plan">
-        <div>
-          <span class="kicker">Один на один в Zoom</span>
-          <h2>Как проходит<br><em>урок</em></h2>
-          <div class="switch" role="group" aria-label="Выбрать план урока"><button type="button" data-track="child" aria-pressed="true">Для ребёнка</button><button type="button" data-track="adult" aria-pressed="false">Для себя</button></div>
-        </div>
-        <div class="steps" data-audience="child">
-          <div><h3>Познакомимся за доской</h3><p>Если ребёнок впервые видит фигуры, начнём с одной. Например, научимся ходить конём и&nbsp;попробуем поймать ладью.</p></div>
-          <div><h3>Сыграем короткую партию</h3><p>Попрошу ребёнка рассказать, какой ход он задумал. А потом поменяемся местами и&nbsp;поищем ответ за&nbsp;соперника.</p></div>
-          <div><h3>Обсудим с родителями</h3><p>Покажу, что у&nbsp;ребёнка уже получается самостоятельно и&nbsp;какую задачу можно попробовать дома вместе.</p></div>
-        </div>
-        <div class="steps" data-audience="adult" hidden>
-          <div><h3>Выберем партию</h3><p>Вспомните игру, в&nbsp;которой упустили победу или не&nbsp;знали, как продолжить. Пришлите ссылку или покажите позицию на&nbsp;занятии.</p></div>
-          <div><h3>Вернёмся к трудному ходу</h3><p>Вы расскажете, какие варианты видели за&nbsp;доской. Вместе проверим, как на&nbsp;каждый из&nbsp;них мог ответить соперник.</p></div>
-          <div><h3>Закрепим на похожей позиции</h3><p>В новой задаче вы попробуете найти ход сами и&nbsp;объяснить свой выбор. Обсудим, что ещё стоит потренировать.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="faq" class="faq light">
-    <div class="inner questions">
-      <h2>Частые <br><em>вопросы</em></h2>
-      <div class="answers">
-        <details><summary>Ребёнок ещё не знает правил. С чего начать?</summary><p>Попробуйте вместе задачу <a href="#example" data-track="child">с&nbsp;белым конём</a>. Можно нажать на&nbsp;подсказку и&nbsp;проследить его путь. При записи расскажите, сколько ребёнку лет и&nbsp;играл ли он раньше.</p></details>
-        <details><summary>А если ребёнок уже играет в турнирах?</summary><p>Пришлите партию, которая запомнилась ребёнку. Пусть он сам выберет момент, когда было трудно решить, как ходить дальше. С&nbsp;него и&nbsp;начнём.</p></details>
-        <details><summary>Я играю без рейтинга. Мне подойдёт урок?</summary><p>Да, если вы знаете, как ходят фигуры, и&nbsp;уже играете партии. Расскажите, в&nbsp;каких позициях вы чаще всего теряетесь.</p></details>
-        <details><summary>Что делать, если партия не сохранилась?</summary><p>Можно принести скриншот позиции или описать, что вызвало трудности. Если примера нет, начнём с&nbsp;одной из&nbsp;моих задач.</p></details>
-        <details><summary>Нужна ли настоящая шахматная доска?</summary><p>Достаточно устройства с&nbsp;интернетом, микрофоном и&nbsp;доступом к&nbsp;Zoom. На&nbsp;большом экране будет удобнее рассматривать варианты на&nbsp;виртуальной доске.</p></details>
-        <details><summary>Сколько стоит занятие и как выбрать время?</summary><p>При <a href="#booking">записи в Telegram</a> укажите, для кого ищете тренера, ваш часовой пояс и&nbsp;удобные дни. Я сообщу стоимость, продолжительность урока и&nbsp;ближайшее свободное время.</p></details>
-      </div>
-    </div>
-  </section>
-  <section id="booking" class="booking dark">
-    <img src="assets/clock.webp" loading="lazy" alt="" class="booking-bg">
-    <div class="inner">
-      <span class="kicker">Первое занятие</span>
-      <h2>Начнём<br><em>играть?</em></h2>
-      <div class="switch" role="group" aria-label="Кого записать на урок"><button type="button" data-track="child" aria-pressed="true">Для ребёнка</button><button type="button" data-track="adult" aria-pressed="false">Для себя</button></div>
-      <p class="hint" data-audience="child">При записи напишите, сколько ребёнку лет и&nbsp;что он уже умеет за&nbsp;доской.</p>
-      <p class="hint" data-audience="adult" hidden>Расскажите, как давно вы играете и&nbsp;что хотели&nbsp;бы разобрать на&nbsp;уроке.</p>
-      <a class="pill primary telegram" href="https://t.me/+WVgLjRtz9O8zYjYy" target="_blank" rel="noopener noreferrer">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 3.6 3.5 10.2c-2.2.9-2.2 1.5-.4 2.1l4.4 1.4 10.2-6.4c.5-.3.9-.1.5.3L10 15l-.3 4c.5 0 .7-.2 1-.5l2.2-2.1 4.6 3.4c1 .6 1.8.3 2-.9L22 5c.3-1.6-.5-1.8-1.3-1.4Z"/></svg>Записаться в Telegram
-      </a>
-      <p class="hint">В канале оставьте «+» под постом о занятиях. Обсудим детали в личной переписке.</p>
-    </div>
-  </section>
-</main>
-<footer class="dark">
-  <div class="wrap foot"><a href="#top" class="brand" aria-label="Maya Chess, в начало"><svg viewBox="0 0 42 45" aria-hidden="true"><use href="#horse"/></svg><span>MAYA<small>CHESS</small></span></a>
-    <span>Майя Кузнецова</span>
-    <div><a href="https://t.me/MayaChess" rel="noopener noreferrer" target="_blank">Telegram</a><a href="https://www.youtube.com/@Maya_Chess" rel="noopener noreferrer" target="_blank">YouTube</a></div>
+ <section class="wrap cover" aria-labelledby="main-title">
+  <div class="lead">
+   <p class="label"><svg aria-hidden="true"><use href="#checkers"/></svg>Индивидуальные занятия онлайн</p>
+   <h1 id="main-title">Шахматная<br>школа <span>Майи<br><span class="surname">Кузнецовой<svg viewBox="0 0 560 34" preserveAspectRatio="none" aria-hidden="true"><path d="M4 26C139 2 392 -3 547 15Q561 17 555 21C344 12 169 16 7 32Q-1 32 4 26Z"/><path d="M24 28Q147 9 359 11Q251 9 22 32Z"/></svg></span></span></h1>
+   <p class="intro">Я кандидат в&nbsp;мастера спорта. Больше 30&nbsp;лет учу детей и&nbsp;взрослых играть в&nbsp;шахматы.</p>
+   <div class="paths"><a href="#lesson" class="btn primary" data-track="child" aria-describedby="hint-lesson">Для ребёнка <svg class="se" aria-hidden="true"><use href="#arrow"/></svg></a><a href="#lesson" class="btn outline" data-track="adult" aria-describedby="hint-lesson">Для себя <svg class="se" aria-hidden="true"><use href="#arrow"/></svg></a><span id="hint-lesson" class="try">Попробуйте<br>мини-урок<svg viewBox="0 0 70 48" aria-hidden="true"><path d="M66 21C47 6 36 7 28 16S32 42 46 36 42 3 4 25m13-3L4 25l5-13" stroke="currentColor" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
   </div>
+  <div class="portrait">
+   <svg class="art" viewBox="0 0 600 610" aria-hidden="true">
+    <g transform="translate(326,92) rotate(13 115 148)"><path fill="url(#grid)" d="M0 0h230v368H0z"/></g>
+    <circle cx="288" cy="307" r="260" fill="var(--blue)"/>
+    <path d="M88 118 36 83M130 94l-23-65M58 166l-52-5" fill="none" stroke="var(--blue)" stroke-width="9" stroke-linecap="round"/>
+   </svg>
+   <div class="photo-frame"><img src="assets/maya.jpg" alt="Майя Кузнецова, тренер шахматной школы" width="900" height="900" fetchpriority="high"></div>
+   <svg class="overlay" viewBox="0 0 600 610" aria-hidden="true">
+    <path transform="translate(50 486) rotate(-8)" fill="url(#grid)" d="M0 0h138v92H0z"/>
+    <path fill="none" d="M389 460c-58 66-116 54-105 20 12-36 91 45-79 13m26-16-26 16 21 24" stroke="var(--paper)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+   <a class="seal" href="https://www.youtube.com/watch?v=olh1TNNK2Eg" data-video="olh1TNNK2Eg" data-name="Знакомство с Майей" target="_blank" rel="noopener noreferrer" aria-label="Посмотреть знакомство с Майей, 24 секунды">
+    <svg viewBox="0 0 200 200" class="orbit" aria-hidden="true"><text><textPath href="#round-text" startOffset="0" textLength="455">ЗНАКОМСТВО С МАЙЕЙ • 00:24 • </textPath></text></svg>
+    <svg class="tri" aria-hidden="true"><use href="#play"/></svg>
+   </a>
+  </div>
+ </section>
+ <section class="demo" id="lesson"><div class="wrap">
+  <div class="demo-head"><h2 class="label"><svg aria-hidden="true"><use href="#checkers"/></svg>Мини-урок с Майей</h2>
+  <div role="group" class="chooser" aria-label="Для кого урок"><button type="button" data-track="child" aria-pressed="true">Для ребёнка</button><button type="button" data-track="adult" aria-pressed="false">Для себя</button></div></div>
+  <div id="kids"></div>
+  <div id="puzzle" hidden></div>
+  <noscript><p>Для интерактивной доски нужен JavaScript. Можно посмотреть <a class="under" href="https://t.me/MayaChess/835">урок Майи в Telegram</a> или выбрать <a class="under" href="#videos">видеоурок</a>.</p></noscript>
+  <div class="after">
+   <div data-for="child"><strong>Родителям</strong><p>Спросите ребёнка, как он нашёл ход. А&nbsp;теперь попробуйте вместе придумать, с&nbsp;какой ещё клетки конь может взять эту ладью.</p></div>
+   <div data-for="adult" hidden><strong>За своей доской</strong><p>Вспомните партию, в&nbsp;которой после размена стало труднее играть. На&nbsp;уроке вернёмся на&nbsp;ход назад и&nbsp;проверим другие варианты.</p></div>
+   <a class="jump" href="#plan"><span data-for="child">Как пройдёт урок ребёнка</span><span data-for="adult" hidden>Как разберём вашу партию</span><svg aria-hidden="true" class="se"><use href="#arrow"/></svg></a>
+  </div>
+ </div></section>
+
+ <section id="school" class="wrap story">
+  <div class="bio">
+   <p class="label"><svg aria-hidden="true"><use href="#checkers"/></svg>О школе</p>
+   <h2>Папа научил меня играть <span>в&nbsp;пять&nbsp;лет</span></h2>
+   <p>Потом был школьный кружок. Нас там было человек пятьдесят, и&nbsp;я была единственной девочкой. Позже я окончила кафедру шахмат ГЦОЛИФК в&nbsp;Москве.</p>
+   <p>Сейчас я веду индивидуальные занятия онлайн. Если за&nbsp;доской вам хочется сыграть по-другому, покажите свой ход. Вместе посмотрим, что может ответить соперник.</p>
+  </div>
+  <figure class="frame">
+   <a class="still" href="https://www.youtube.com/watch?v=olh1TNNK2Eg" data-video="olh1TNNK2Eg" data-name="Знакомство с Майей" target="_blank" rel="noopener noreferrer" aria-label="Знакомство с Майей на видео, 24 секунды">
+    <img alt="Майя Кузнецова объясняет позицию на демонстрационной доске" src="assets/introduction.jpg" loading="lazy" width="1280" height="720">
+    <span><svg aria-hidden="true"><use href="#play"/></svg>Смотреть · 00:24</span>
+   </a>
+   <figcaption>Майя Кузнецова</figcaption>
+  </figure>
+ </section>
+
+ <section id="plan" class="wrap plan">
+  <div>
+   <p class="label"><svg aria-hidden="true"><use href="#checkers"/></svg>Один на один в Zoom</p>
+   <h2>С чего<br> <span>начнём?</span></h2>
+   <div role="group" class="chooser" aria-label="Чей план занятия"><button type="button" data-track="child" aria-pressed="true">Для ребёнка</button><button type="button" data-track="adult" aria-pressed="false">Для себя</button></div>
+  </div>
+  <div class="schedule">
+   <div data-for="child">
+    <details name="junior" open><summary>Впервые за доской</summary><p>Начнём с одной фигуры. Предложу ребёнку провести коня через доску и поймать ладью. Потом поменяемся ролями, и&nbsp;он сам придумает задачу для меня.</p></details>
+    <details name="junior"><summary>Уже умеет играть</summary><p>Сыграем короткую партию. Перед важным ходом остановимся и попробуем угадать, что задумал соперник. Вместе проверим догадку на доске.</p></details>
+    <details name="junior"><summary>Участвует в турнирах</summary><p>Возьмём партию с последнего турнира. Ребёнок покажет, где сомневался. Разберём его расчёт и&nbsp;найдём похожую позицию для тренировки.</p></details>
+    <p class="takeaway">В конце обсудим с вами, что уже получается у ребёнка и&nbsp;что можно потренировать дома.</p>
+   </div>
+   <div data-for="adult" hidden>
+    <details name="senior" open><summary>Знаю правила, но теряюсь в игре</summary><p>Посмотрим на позицию после первых ходов. Определим, чему угрожает соперник, найдём фигуру, которая пока стоит без дела, и&nbsp;сравним два плана.</p></details>
+    <details name="senior"><summary>Часто зеваю фигуры</summary><p>Найдём в вашей партии ход, после которого вы потеряли фигуру. Вернём позицию назад и&nbsp;посмотрим на неё со стороны соперника. Попробуем тот же приём на другом примере.</p></details>
+    <details name="senior"><summary>Упускаю победу в конце партии</summary><p>Разыграем ваше окончание за обе стороны. Проверим, когда выгодно менять фигуры, как подключить короля и&nbsp;какую пешку двигать первой.</p></details>
+    <p class="takeaway">Можно принести ссылку на свою партию или снимок позиции. Если записи нет, я подберу пример.</p>
+   </div>
+   <a href="#booking" class="btn primary"><span data-for="child">Записать ребёнка</span><span data-for="adult" hidden>Записаться к Майе</span><svg class="se" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+ </section>
+
+ <section id="videos" class="theatre" aria-labelledby="cinema">
+  <div class="scenes" aria-hidden="true">
+   <img class="shot current" src="assets/knight.webp" alt="" width="1672" height="941" loading="lazy">
+   <img class="shot" src="assets/clock.webp" alt="" width="1672" height="941" loading="lazy">
+   <img class="shot" src="assets/move.webp" alt="" width="1672" height="941" loading="lazy">
+  </div>
+  <div class="wrap">
+   <p class="label"><svg aria-hidden="true"><use href="#checkers"/></svg>Видеоуроки</p>
+   <h2 id="cinema">У доски<br><span>с Майей</span></h2>
+   <div class="films">
+    <a class="film" href="https://www.youtube.com/watch?v=olh1TNNK2Eg" data-video="olh1TNNK2Eg" data-name="Знакомство с Майей" target="_blank" rel="noopener noreferrer"><i><svg aria-hidden="true"><use href="#play"/></svg></i><span>Знакомство с Майей</span><time datetime="PT24S">00:24</time></a>
+    <a class="film" href="https://www.youtube.com/watch?v=0m1oIsMp_yQ" data-video="0m1oIsMp_yQ" data-name="Как найти план в партии" target="_blank" rel="noopener noreferrer"><i><svg aria-hidden="true"><use href="#play"/></svg></i><span>Как найти план в партии</span><time datetime="PT9M15S">09:15</time></a>
+    <a class="film" href="https://www.youtube.com/watch?v=eW-OdAkJsK4" data-video="eW-OdAkJsK4" data-name="Мат в три хода" target="_blank" rel="noopener noreferrer"><i><svg aria-hidden="true"><use href="#play"/></svg></i><span>Мат в три хода</span><time datetime="PT10M51S">10:51</time></a>
+   </div>
+   <a class="jump" href="https://www.youtube.com/@Maya_Chess" target="_blank" rel="noopener noreferrer">Все видео на YouTube <svg aria-hidden="true" class="ne"><use href="#arrow"/></svg></a>
+  </div>
+ </section>
+
+ <section id="faq" class="wrap faq">
+  <h2>Частые<br> вопросы</h2>
+  <div>
+   <details><summary>Кто будет вести уроки?</summary><p>Индивидуальные занятия веду я, Майя Кузнецова. В Zoom мы видим одну и ту же доску, по очереди делаем ходы и обсуждаем их.</p></details>
+   <details><summary>Ребёнку нужно знать правила?</summary><p>Нет, можно прийти и в первый раз. Если хотите попробовать заранее, откройте вместе <a class="under" href="#lesson" data-track="child">задачу с белым конём</a>. Нажмите на коня, чтобы увидеть его путь.</p></details>
+   <details><summary>Я играю без рейтинга. Мне подойдёт?</summary><p>Да. Достаточно знать, как ходят фигуры. Покажите позицию, в которой не знали, что делать дальше, или начните с <a class="under" href="#lesson" data-track="adult">задачи о размене</a>.</p></details>
+   <details><summary>Что приготовить к занятию?</summary><p>Устройство с микрофоном, интернетом и доступом к Zoom. На компьютере или планшете удобнее видеть доску. Расставлять дома фигуры не обязательно.</p></details>
+   <details><summary>Сколько стоит урок и как выбрать время?</summary><p>Напишите, для кого ищете тренера, какие дни вам удобны и в каком часовом поясе вы живёте. Стоимость, продолжительность и ближайшее время уточним <a class="under" href="#booking">в Telegram</a>.</p></details>
+  </div>
+ </section>
+
+ <section id="booking" class="booking">
+  <div class="wrap">
+   <div class="booking-text">
+    <p class="label"><svg aria-hidden="true"><use href="#checkers"/></svg>Запись на занятие</p>
+    <h2>Встретимся<br>за доской?</h2>
+    <p>Оставьте «+» в комментариях под постом о&nbsp;занятиях в Telegram. Я напишу вам лично, чтобы обсудить стоимость и время урока.</p>
+    <a class="btn contact" href="https://t.me/+WVgLjRtz9O8zYjYy" target="_blank" rel="noopener noreferrer">Перейти в Telegram <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p class="private" data-for="child">Возраст и опыт ребёнка можно сообщить мне лично.</p>
+    <p class="private" data-for="adult" hidden>Подготовьте ссылку на партию, если хотите её разобрать.</p>
+   </div>
+   <svg class="end-art" viewBox="0 0 530 486" aria-hidden="true">
+     <g transform="translate(95 76) rotate(-8 184 184)"><rect fill="url(#grid)" width="368" height="368"/></g>
+     <g transform="translate(17 18) rotate(9 160 185)"><path d="M75 310q23-10 34-62 7-44-31-97l-29-44 67 22L151 38l38 92 66-33-36 60q-29 59-18 105l14 46 28 16 9 29H42l9-29Z" stroke="#18181a" stroke-width="6" stroke-linejoin="round" fill="var(--lemon)"/><g stroke="#18181a" stroke-width="6" fill="none" stroke-linecap="round"><path d="M88 173h122M99 195h101M102 283h105M75 310h140M54 331h186M134 201q13 28 2 73"/></g><g stroke="#18181a" stroke-width="6" fill="var(--lemon)"><circle cx="151" cy="36" r="18"/><circle cx="47" cy="105" r="18"/><circle cx="253" cy="99" r="18"/></g></g>
+     <path stroke="var(--lemon)" stroke-width="8" stroke-linecap="round" fill="none" d="m284 78 19-60m10 68 48-49m-27 66 64-15"/>
+   </svg>
+  </div>
+ </section>
+</main>
+<footer class="wrap foot">
+ <a href="#top" class="brand" aria-label="Наверх"><svg aria-hidden="true"><use href="#brand"/></svg>Майя Chess</a>
+ <p>Шахматная школа Майи Кузнецовой</p>
+ <div><a href="https://t.me/MayaChess" rel="noopener noreferrer" target="_blank">Telegram</a><a href="https://www.youtube.com/@Maya_Chess" target="_blank" rel="noopener noreferrer">YouTube</a></div>
 </footer>
 <dialog id="player" aria-labelledby="video-title">
-  <div class="player-top"><h2 id="video-title">Видео Майи</h2><button type="button" aria-label="Закрыть видео" autofocus><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>
-  <div class="screen"></div>
-  <div class="player-foot"><a href="https://www.youtube.com/@Maya_Chess" target="_blank" rel="noopener noreferrer">Открыть на YouTube</a><button type="button" class="next">Следующее видео</button></div>
+ <div class="player-top"><h2 id="video-title">Видео школы</h2><button type="button" autofocus aria-label="Закрыть видео"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path stroke="currentColor" fill="none" d="M4 4 20 20M4 20 20 4" stroke-width="1.8"/></svg></button></div>
+ <div class="screen"></div>
+ <p class="play-note">Если видео не запускается, откройте его на YouTube или <a class="on-board" href="#lesson">попробуйте урок на доске</a>.</p>
+ <div class="player-bottom"><a href="https://www.youtube.com/@Maya_Chess" target="_blank" rel="noopener noreferrer">Открыть на YouTube</a><button type="button" class="next">Следующее видео <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
 </dialog>
-</body>
-</html>
+</body></html>
