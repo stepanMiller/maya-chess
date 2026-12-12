@@ -1,0 +1,80 @@
+:is(#puzzle,#kids) {
+  --mz-ink:#102f28;
+  --mz-light:#f2ecdc;
+  --mz-sage:#8da898;
+  display:grid;
+  grid-template-columns:minmax(0, .93fr) minmax(0, 1fr);
+  align-items:center;
+  gap:clamp(2rem,7.6vw,8.75rem);
+  color:var(--mz-ink);
+  text-align:left;
+}
+:is(#puzzle,#kids) *,:is(#puzzle,#kids) *::before,:is(#puzzle,#kids) *::after{box-sizing:border-box}
+:is(#puzzle,#kids) [hidden]{display:none!important}
+:is(#puzzle,#kids) .mz-hidden{position:absolute;height:1px;width:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:is(#puzzle,#kids) .mz-stage{position:relative;isolation:isolate;width:100%;max-width:36rem;aspect-ratio:1/1;container-type:inline-size;box-shadow:0 12px 40px #172f2419,0 1px 3px #14271a20;user-select:none;-webkit-user-select:none}
+:is(#puzzle,#kids) .mz-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);background:var(--mz-light)}
+:is(#puzzle,#kids) .mz-tile {position:relative;color:#415e51}
+:is(#puzzle,#kids) .mz-dark {background:var(--mz-sage);color:#152f24}
+:is(#puzzle,#kids) .mz-tile small{position:absolute;font-family:inherit;font-weight:650;font-size:clamp(.65rem,2.52cqw,.95rem);line-height:1;z-index:1;color:inherit}
+:is(#puzzle,#kids) .mz-rank{left:5%;top:5%}
+:is(#puzzle,#kids) .mz-file{right:6%;bottom:4%}
+:is(#puzzle,#kids) .mz-tile::after{content:'';position:absolute;inset:0;transition:background .22s}
+:is(#puzzle,#kids) .mz-mark::after,:is(#puzzle,#kids).mz-picked [data-square="b2"]::after{background:#dca3529c}
+:is(#puzzle,#kids).mz-picked [data-square="b8"]::after{box-shadow:inset 0 0 0 clamp(2px, .7cqw, 5px) #835321;background:#efcb7d66}
+:is(#puzzle,#kids).mz-picked :is([data-square="b3"],[data-square="b4"],[data-square="b5"],[data-square="b6"],[data-square="b7"])::after{inset:43%;border-radius:100%;background:#745221c9}
+:is(#puzzle,#kids) .mz-stage .mz-piece,:is(#puzzle,#kids) .mz-stage .mz-hit{position:absolute;top:0;left:0;display:grid;place-items:center;width:12.5%;height:12.5%;padding:0;margin:0}
+:is(#puzzle,#kids) .mz-piece{transition:transform .43s cubic-bezier(.25,.68,.26,1),opacity .16s;pointer-events:none;z-index:2}
+:is(#puzzle,#kids) .mz-piece.mz-gone{opacity:0}
+:is(#puzzle,#kids) .mz-piece.mz-moving{z-index:3}
+:is(#puzzle,#kids) .mz-piece svg{display:block;width:94%;height:94%;fill:#fffdf1;stroke:#18251f;filter:drop-shadow(0px .25cqw .15cqw #071f1829)}
+:is(#puzzle,#kids) .mz-piece[data-id="wk"] svg,:is(#puzzle,#kids) .mz-piece[data-id="wp"] svg{width:89%;height:89%;margin-left:7%}
+:is(#puzzle,#kids) .mz-piece.mz-black svg{fill:#16291f;stroke:#112119}
+:is(#puzzle,#kids) .mz-piece .mz-detail{fill:none;stroke-width:1.75}
+:is(#puzzle,#kids) .mz-black .mz-detail{stroke:#dbe5d6}
+:is(#puzzle,#kids).mz-reset .mz-piece{transition:none}
+:is(#puzzle,#kids) button,:is(#puzzle,#kids) a{color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:is(#puzzle,#kids) button{font:inherit;border:none;text-align:center;background:none}
+:is(#puzzle,#kids) .mz-hit{z-index:4;border-radius:0}
+:is(#puzzle,#kids) .mz-hit:focus-visible{outline:3px solid #884117;outline-offset:-3px}
+:is(#puzzle,#kids) .mz-copy{max-width:35rem;min-width:0}
+:is(#puzzle,#kids) .mz-caption,:is(#puzzle,#kids) .mz-title,:is(#puzzle,#kids) .mz-body{margin:0;color:inherit;max-width:none;transform:none;opacity:1}
+:is(#puzzle,#kids) .mz-caption{letter-spacing:.055em;font-size:.9rem;font-weight:650;line-height:1.5;color:#406456;white-space:pre-wrap}
+:is(#puzzle,#kids) .mz-title{font-family:var(--serif,Georgia,serif);font-size:clamp(2.15rem,3.55vw,3.85rem);line-height:1.13;font-weight:400;letter-spacing:-.036em;margin:1.15rem 0 1.4rem;text-wrap:balance}
+:is(#puzzle,#kids) .mz-body{font-size:clamp(1rem,1.3vw,1.23rem);font-weight:450;line-height:1.6;letter-spacing:-.016em;max-width:38ch;min-height:4.8em;color:#3f534a}
+:is(#puzzle,#kids) .mz-options{margin:clamp(1.45rem,2.5vw,2.75rem) 0 1.6rem;display:flex;flex-flow:row wrap;gap:.45rem 1.35rem;align-items:center}
+:is(#puzzle,#kids) .mz-main,:is(#puzzle,#kids) .mz-other,:is(#puzzle,#kids) .mz-video{font-size:clamp(.95rem,1.08vw,1.07rem);font-weight:600;line-height:1.35}
+:is(#puzzle,#kids) .mz-main{padding:.95rem 1.65rem;min-height:3.3rem;min-width:10rem;border-radius:99px;background:var(--mz-ink);color:#fffcf2;transition:background .2s}
+:is(#puzzle,#kids) .mz-other{padding:.7rem 0;min-height:2.8rem}
+:is(#puzzle,#kids) .mz-main[aria-disabled=true]{cursor:default}
+:is(#puzzle,#kids) .mz-video{display:inline-flex;align-items:center;gap:.7rem;min-height:44px;color:#214f42;text-decoration:none}
+:is(#puzzle,#kids) .mz-video svg{width:1.8rem;height:1.8rem;flex:none;transition:transform .25s ease}
+:is(#puzzle,#kids) :is(.mz-main,.mz-other,.mz-video):focus-visible{outline:3px solid #936332;outline-offset:4px}
+@media (hover:hover) {
+  :is(#puzzle,#kids) .mz-main:not([aria-disabled=true]):hover{background:#285442}
+  :is(#puzzle,#kids) .mz-other:hover,:is(#puzzle,#kids) .mz-video:hover{text-decoration:underline;text-underline-offset:.35em}
+  :is(#puzzle,#kids) .mz-video:hover svg{transform:scale(1.1)}
+  :is(#puzzle,#kids) .mz-hit:hover{box-shadow:inset 0 0 0 3px #80552794}
+}
+@media (max-width:970px) and (min-width:781px) {
+  :is(#puzzle,#kids){gap:4.5vw}
+  :is(#puzzle,#kids) .mz-main{padding:.8rem 1.15rem;min-width:0}
+  :is(#puzzle,#kids) .mz-options{gap:1rem;margin:1.25rem 0 .75rem}
+}
+@media (max-width:780px) {
+  :is(#puzzle,#kids){grid-template-columns:minmax(0,1fr);gap:1.75rem}
+  :is(#puzzle,#kids) .mz-stage,:is(#puzzle,#kids) .mz-copy{max-width:30rem;margin-inline:auto;width:100%}
+  :is(#puzzle,#kids) .mz-title{font-size:clamp(1.9rem,7.8vw,2.55rem);margin:.55rem 0 .85rem}
+  :is(#puzzle,#kids) .mz-body{max-width:100%}
+  :is(#puzzle,#kids) .mz-caption{font-size:.875rem}
+  :is(#puzzle,#kids) .mz-options{gap:.15rem 1rem;margin:1.15rem 0 .8rem}
+  :is(#puzzle,#kids) .mz-main{min-height:3.1rem;min-width:0;padding:.85rem 1.16rem}
+}
+@media (max-width:370px) {
+  :is(#puzzle,#kids) .mz-options{gap:.1rem .75rem}
+  :is(#puzzle,#kids) .mz-main{padding:.78rem .93rem}
+  :is(#puzzle,#kids) .mz-main,:is(#puzzle,#kids) .mz-other{font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(#puzzle,#kids) * ,:is(#puzzle,#kids) *::before,:is(#puzzle,#kids) *::after{transition:none!important;animation:none!important}
+}
